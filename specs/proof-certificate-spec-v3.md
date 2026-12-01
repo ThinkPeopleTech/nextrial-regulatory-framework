@@ -8,7 +8,7 @@
 **Date:** June 2026
 **Source of truth:** [papers/regulatory-validation-framework-v3.md](../papers/regulatory-validation-framework-v3.md), §4
 **Companion to:** NexTrial.ai public comment to FDA Docket No. FDA-2026-N-4390
-**AI-Assisted — Human Review Required**
+**AI-Assisted, Human Review Required**
 
 > Supersedes [proof-certificate-spec-v1.md](proof-certificate-spec-v1.md). The
 > v1.0 four-property certificate is retained for historical reference. This v3.0
@@ -19,7 +19,7 @@
 
 ## 1. Purpose
 
-This specification defines the **proof certificate** — the artifact the framework
+This specification defines the **proof certificate**, the artifact the framework
 asks for. A proof certificate is a machine-readable, signed, versioned object,
 produced at the moment an AI-assisted decision is made, that serializes eight
 properties. The first four define what was checked and what was reserved for the
@@ -48,20 +48,20 @@ them.
 
 | Regulation | Requirement | How the certificate satisfies it |
 |---|---|---|
-| 21 CFR Part 11 | A regulated decision must be reconstructible from source through decision logic to the rule that produced it | Properties 1–3 record rule, values, and operation; the signed lineage is the audit trail |
+| 21 CFR Part 11 | A regulated decision must be reconstructible from source through decision logic to the rule that produced it | Properties 1-3 record rule, values, and operation; the signed lineage is the audit trail |
 | ALCOA+ | Attributable, Legible, Contemporaneous, Original, Accurate, plus Complete, Consistent, Enduring, Available | Values attributable to source (P2); certificate produced at decision time (contemporaneous); supersede-not-delete (original, enduring) |
 | ICH E6(R3) | Documentation supports source verification and reconstruction | The certificate is the per-decision verification artifact |
 | EU AI Act Art. 11 | Technical documentation | The certificate is the technical documentation the article calls for |
 | EU AI Act Art. 12 | Record-keeping / automatic logs | The signed, append-only, supersede-not-delete lineage |
 | EU AI Act Art. 13 | Transparency to deployers | A single certificate projects to each stakeholder at the detail that role needs |
-| EU AI Act Art. 14 | Human oversight | Gate 3 attestation (P6–P8) against the boundary statement (P4) |
+| EU AI Act Art. 14 | Human oversight | Gate 3 attestation (P6-P8) against the boundary statement (P4) |
 | CFM Resolução 2.454/2026 | Physician oversight and explicability for AI in medical practice | Boundary statement + named attester make the human contribution inspectable |
 | ANVISA RDC 945/2024 | Submissions traceable to source | Property 2 attribution + lineage |
 | India NDCTR 2019 | Investigator attestation and reconstructibility | Property 6 attestation + reconstructible operation |
 
 ---
 
-### 2.1 EU AI Act article mapping (Articles 9–14)
+### 2.1 EU AI Act article mapping (Articles 9-14)
 
 The EU AI Act classifies relevant clinical AI as high-risk. The articles map onto
 the architecture directly; in each case the artifact the article requires is one
@@ -99,15 +99,15 @@ give the requirements for each property.
 | 7 | Override and escalation record | Whether the human accepted, rejected, or asked for revision; any challenge the reviewer raised and how it was resolved, including any mitigate-and-rerun loop; any override and its recorded rationale; and whether escalation criteria were met and to where. | An auditor reconstructs the full human decision path, including any challenge and its resolution, and confirms escalation occurred where required. |
 | 8 | Evidence, not substitution | An explicit declaration that the operation is evidence presented to the reviewer, not a substitution for the reviewer's judgment. | The certificate cannot be read as having reduced the human verification burden. |
 
-### 3.1 Property 1 — Rule invoked
+### 3.1 Property 1: Rule invoked
 
 **Records:** the specific rule, by source, citation, and version. The source may
 be a regulatory provision, a protocol criterion, an SOP step, or a jurisdictional
-requirement — a rule is a rule regardless of its source (paper §3.1). The record
+requirement. A rule is a rule regardless of its source (paper §3.1). The record
 carries the ruleset snapshot version and effective date.
 
 **Requirements:**
-- Cite the specific provision at section/subsection or criterion level — never the
+- Cite the specific provision at section/subsection or criterion level, never the
   regulation title alone ("applicable regulation" fails).
 - Record `rule_source` ∈ {`REGULATION`, `PROTOCOL`, `SOP`, `JURISDICTION`}.
 - Record the ruleset snapshot version and the effective date of that version.
@@ -116,14 +116,14 @@ carries the ruleset snapshot version and effective date.
 **Admissibility test:** an inspector re-executes the rule against the source
 document at the cited snapshot version and obtains the same result.
 
-### 3.2 Property 2 — Values verified
+### 3.2 Property 2: Values verified
 
 **Records:** the exact patient, protocol, site, or operational values checked,
 listed rather than summarized, each attributable to source per ALCOA+ and
 contemporaneous with the decision.
 
 **Requirements:**
-- List actual values, not descriptions — `HbA1c = 7.2%`, not "within range".
+- List actual values, not descriptions, `HbA1c = 7.2%`, not "within range".
 - Each value carries `source_origin`, `acquisition_timestamp`, and an
   `attribution_chain` to its origin document (ALCOA+ attributable).
 - The set must be sufficient to re-execute the operation.
@@ -131,7 +131,7 @@ contemporaneous with the decision.
 **Admissibility test:** each value is independently verifiable against source, and
 the set is sufficient to re-execute the operation.
 
-### 3.3 Property 3 — Verification operation
+### 3.3 Property 3: Verification operation
 
 **Records:** the deterministic procedure that returned pass or fail on this
 decision, expressible as a formal predicate, with its version and result.
@@ -147,11 +147,11 @@ decision, expressible as a formal predicate, with its version and result.
 the same rule and values obtains the same output; **bit-exact reproducibility is
 the standard.**
 
-### 3.4 Property 4 — Boundary statement
+### 3.4 Property 4: Boundary statement
 
 **Records:** what the operation did not check, and the judgment factors reserved
 for the responsible human. Property 4 answers the most common claim made for AI
-oversight — that a human approved the output. A signature on its own is a
+oversight, that a human approved the output. A signature on its own is a
 platitude, not a control; the boundary statement is what gives the signature
 something to attest to. It has **four parts**, and a statement missing any of them
 is insufficient to support effective human oversight.
@@ -160,13 +160,13 @@ is insufficient to support effective human oversight.
 |---|---|
 | **Verified scope** | The bounded list of rules and criteria the operation evaluated. Anything not on the list is, by construction, outside verified scope. |
 | **Reserved scope** | The bounded list of judgment factors reserved for the human: clinical-judgment domains, ambiguity resolution, interpretation of novel protocol provisions. |
-| **Reviewer obligations** | The specific actions the reviewer must take to discharge oversight, to which the signature attests — not a generic approval. |
+| **Reviewer obligations** | The specific actions the reviewer must take to discharge oversight, to which the signature attests: not a generic approval. |
 | **Escalation criteria** | The conditions under which the system must escalate to a higher level of review, and the destination of that escalation. |
 
 **Admissibility test:** a reviewer can determine from the boundary statement alone
 what the AI did and did not contribute, sufficient to apportion liability.
 
-### 3.5 Property 5 — Risk classification
+### 3.5 Property 5: Risk classification
 
 **Records:** the risk class assigned by the RBQM pre-gate (paper §3.0) and frozen
 at decision time, recorded with a **named, versioned taxonomy referenced by
@@ -200,7 +200,7 @@ and the CDSCO is open work (paper §9.3).
 **Admissibility test:** an auditor confirms the rigor and cadence applied match
 what the frozen risk class requires.
 
-### 3.6 Property 6 — Human reviewer identity
+### 3.6 Property 6: Human reviewer identity
 
 **Records:** the identity and role of the human who attested, bound to the
 attestation, with the attestation level (see §4 and SAID-SPEC-001 v3).
@@ -214,14 +214,14 @@ attestation, with the attestation level (see §4 and SAID-SPEC-001 v3).
 **Admissibility test:** liability is allocable by attestation level, with the
 responsible principal investigator primary.
 
-### 3.7 Property 7 — Override and escalation record
+### 3.7 Property 7: Override and escalation record
 
 **Records:** the full human decision path. The reviewer's verdict is one of
 exactly three outcomes:
 
-- **`ACCEPT`** — the reviewer accepts the determination.
-- **`REJECT`** — the reviewer rejects the determination.
-- **`ASK`** — the reviewer asks for revision (interrogates a rule application,
+- **`ACCEPT`**: the reviewer accepts the determination.
+- **`REJECT`**: the reviewer rejects the determination.
+- **`ASK`**: the reviewer asks for revision (interrogates a rule application,
   questions a value, or sends the decision back).
 
 The gate is interactive, not a single yes/no. Property 7 therefore also records:
@@ -238,7 +238,7 @@ The gate is interactive, not a single yes/no. Property 7 therefore also records:
 including any challenge and its resolution, and confirms escalation occurred where
 required.
 
-### 3.8 Property 8 — Evidence, not substitution
+### 3.8 Property 8: Evidence, not substitution
 
 **Records:** an explicit declaration that the operation is **evidence** presented
 to the reviewer, **not a substitution** for the reviewer's judgment. This is the
@@ -263,8 +263,8 @@ verification burden.
 
 Gate 3 attestation has **two levels** (see SAID-SPEC-001 v3):
 
-- **Level 1 — qualified reviewer.**
-- **Level 2 — responsible principal investigator or a delegated equivalent of
+- **Level 1: qualified reviewer.**
+- **Level 2: responsible principal investigator or a delegated equivalent of
   equivalent standing.**
 
 There is no Level 3. The minimum level is set by the frozen risk class (Property 5,
@@ -295,8 +295,8 @@ state in force when the decision was made.
 - **Immutable once sealed.** No field is modified after sealing; the certificate
   hash must match the content at any future verification. Each entry is signed with
   a FIPS-approved hash (SHA-256 under FIPS 180-4 or HMAC-SHA-256 under FIPS 198-1).
-- **Supersede, do not delete.** When a determination changes — because the system
-  changed (state currency) or a referenced rule changed (reference currency) — a
+- **Supersede, do not delete.** When a determination changes: because the system
+  changed (state currency) or a referenced rule changed (reference currency), a
   new certificate is generated that names the certificate it supersedes
   (`lineage.supersedes_certificate_id`), and both are retained in the lineage. The
   prior certificate is not edited: that it has been superseded is read from the
@@ -333,14 +333,14 @@ hand to an inspector).
 ## 8. Open Questions
 
 Carried from the paper (§9):
-1. **Who certifies the encoding (§9.1)** — when a regulation is encoded into a
+1. **Who certifies the encoding (§9.1)**: when a regulation is encoded into a
    computable check, who certifies the encoding is faithful, and who is accountable
    when the check is structurally perfect and semantically wrong. This is the
    framework's principal unsolved problem.
-2. **Cross-agency standardization (§9.2)** — the minimum property set regulators
+2. **Cross-agency standardization (§9.2)**: the minimum property set regulators
    would agree to accept, and how a certificate is presented to a reviewer without
    formal-methods expertise.
-3. **Risk-taxonomy harmonization (§9.3)** — a shared taxonomy across the FDA, the
+3. **Risk-taxonomy harmonization (§9.3)**: a shared taxonomy across the FDA, the
    EU, ANVISA, and the CDSCO.
 
 ---
@@ -356,5 +356,5 @@ Carried from the paper (§9):
 ---
 
 *This specification is published under Apache 2.0. It defines an artifact and a
-schema — not an implementation. For the boundary between this open standard and the
+schema, not an implementation. For the boundary between this open standard and the
 NexTrial.ai production implementation, see [BOUNDARY.md](../BOUNDARY.md).*

@@ -7,7 +7,7 @@
 **Author:** Steven Thompson, NexTrial.ai
 **Date:** June 2026
 **Source of truth:** [papers/regulatory-validation-framework-v3.md](../papers/regulatory-validation-framework-v3.md), §3.3 and §4.3
-**AI-Assisted — Human Review Required**
+**AI-Assisted, Human Review Required**
 
 > Supersedes [site-ai-utilization-disclosure-v1.md](site-ai-utilization-disclosure-v1.md).
 > The v1.0 three-level attestation model is retained for historical reference.
@@ -48,7 +48,7 @@ into Property 5 of the certificate (PC-SPEC-001 v3 §3.5), not selected by the
 reviewer after the fact. The certificate records, in Property 6, the level actually
 performed.
 
-### Level 1 — Qualified reviewer
+### Level 1: Qualified reviewer
 
 **Definition:** a qualified reviewer evaluates the AI-assisted determination, the
 certificate, and the boundary statement, and accepts, rejects, or asks for
@@ -64,7 +64,7 @@ sufficient at LOW). Not sufficient for CRITICAL or HIGH.
 > resolution in Property 7. The determination is evidence I have weighed, not a
 > substitute for my judgment."
 
-### Level 2 — Responsible principal investigator (or delegated equivalent)
+### Level 2: Responsible principal investigator (or delegated equivalent)
 
 **Definition:** the responsible principal investigator, or a delegated equivalent
 of equivalent standing, attests. Level 2 is the responsible-PI-primary allocation
@@ -105,22 +105,22 @@ at a higher level than the minimum; the level performed is recorded in Property 
 | Jurisdiction | Rule |
 |---|---|
 | Brazil (CFM 2.454/2026) | Medical determinations require Level 2 (responsible PI primary) |
-| EU (AI Act Art. 14) | High-risk AI outputs require effective human oversight — Level 2 for CRITICAL/HIGH |
-| India (CDSCO NDCTR 2019) | Investigator attestation required for regulatory submissions — Level 2 |
+| EU (AI Act Art. 14) | High-risk AI outputs require effective human oversight: Level 2 for CRITICAL/HIGH |
+| India (CDSCO NDCTR 2019) | Investigator attestation required for regulatory submissions: Level 2 |
 | US (21 CFR 312) | GCP governs; sponsor discretion within the risk-class floor |
 
 ---
 
 ## 5. Override and Escalation Protocol (completes Property 7)
 
-The reviewer's verdict is one of exactly three outcomes — **ACCEPT**, **REJECT**,
-or **ASK** (for revision) — and the gate is interactive, not a single yes/no.
+The reviewer's verdict is one of exactly three outcomes, **ACCEPT**, **REJECT**,
+or **ASK** (for revision), and the gate is interactive, not a single yes/no.
 Property 7 of the proof certificate records the full human decision path.
 
 ### 5.1 Verdict
-- **ACCEPT** — the reviewer accepts the determination.
-- **REJECT** — the reviewer rejects the determination.
-- **ASK** — the reviewer asks for revision: challenges a rule application, questions
+- **ACCEPT**: the reviewer accepts the determination.
+- **REJECT**: the reviewer rejects the determination.
+- **ASK**: the reviewer asks for revision: challenges a rule application, questions
   a value, or sends the decision back.
 
 ### 5.2 Challenge, mitigate-and-rerun
@@ -194,15 +194,15 @@ its Property 7 record:
 ## 8. Open Questions
 
 Carried from the paper (§9) and prior co-development:
-1. **Rubber-stamp risk** — distinguishing substantive Level 1/Level 2 review from a
+1. **Rubber-stamp risk**: distinguishing substantive Level 1/Level 2 review from a
    rubber-stamp in the audit trail.
-2. **Delegation** — the conditions under which Level 2 may be discharged by a
+2. **Delegation**: the conditions under which Level 2 may be discharged by a
    delegated equivalent, and how delegation is documented. The v3.1 position is in
    [standing-at-use-spec-v3.1.md](standing-at-use-spec-v3.1.md) §8: the accountable
    organisation assigns authority; the certificate records who attested, and does
    not adjudicate entitlement. What remains open is tracked as Q9 in
    [open-questions.md](../co-development/open-questions.md).
-3. **Escalation enforcement and arbitration (§9.6)** — who arbitrates a breach, and
+3. **Escalation enforcement and arbitration (§9.6)**: who arbitrates a breach, and
    what aggregate signal warrants regulatory attention.
 
 ---
@@ -217,5 +217,5 @@ Carried from the paper (§9) and prior co-development:
 ---
 
 *This specification is published under Apache 2.0. It defines an interface and a
-framework — not an implementation. For the boundary between this open standard and
+framework, not an implementation. For the boundary between this open standard and
 the NexTrial.ai production implementation, see [BOUNDARY.md](../BOUNDARY.md).*

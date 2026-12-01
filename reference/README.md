@@ -4,9 +4,9 @@ This directory is the FDA-artifact reference layer for the framework:
 
 | File | Role |
 |---|---|
-| [`proof-certificate.schema.json`](proof-certificate.schema.json) | **Artifact A** — the normative JSON Schema (draft 2020-12) for the eight-property proof certificate, model-architecture-neutral. |
+| [`proof-certificate.schema.json`](proof-certificate.schema.json) | **Artifact A**: the normative JSON Schema (draft 2020-12) for the eight-property proof certificate, model-architecture-neutral. |
 | [`risk-taxonomy-v1.json`](risk-taxonomy-v1.json) | The named, versioned risk taxonomy (`nxt-rbqm-risk-taxonomy@1.0`), referenced by `$ref` from the schema and bound into Property 5. |
-| [`generate_certificate.py`](generate_certificate.py) | **Artifact B** — a runnable, architecture-neutral generator that emits a conforming certificate from a compact decision descriptor. |
+| [`generate_certificate.py`](generate_certificate.py) | **Artifact B**: a runnable, architecture-neutral generator that emits a conforming certificate from a compact decision descriptor. |
 | [`examples/`](examples/) | Conforming example certificates produced by the generator. |
 | [`use-receipt.schema.json`](use-receipt.schema.json) | The normative JSON Schema (draft 2020-12) for the use receipt (v3.1, [standing-at-use spec](../specs/standing-at-use-spec-v3.1.md)). |
 | [`derive_standing.py`](derive_standing.py) | A runnable, architecture-neutral reference derivation of standing at point of use, with a use-attempt function that writes the receipt before anything is delivered. |
@@ -14,7 +14,7 @@ This directory is the FDA-artifact reference layer for the framework:
 
 The conformance checker (**Artifact C**) lives in [`../validation/`](../validation/).
 
-## What this implementation is — and is not
+## What this implementation is: and is not
 
 It is a **clean-room reference**. It contains no proprietary internals. It is
 **architecture-neutral**: nothing here references a model, weights, adapters,
@@ -23,7 +23,7 @@ certificate from the inputs of a verification *operation* only.
 
 It **stores no documents and captures no PHI** beyond what a verification operation
 requires: a value is recorded as the named scalar a rule was checked against, with
-an attribution chain to its source — not the source document itself. The example
+an attribution chain to its source, not the source document itself. The example
 values are illustrative and anonymized.
 
 ## Install
@@ -54,7 +54,7 @@ rather than being returned.
 
 Substitution is **unavailable by construction for CRITICAL and HIGH** decisions
 (paper §4.3 / §4.4). A descriptor requesting a `CRITICAL`/`HIGH` certificate with
-`mode = SUBSTITUTION` is **unproducible** — the generator raises
+`mode = SUBSTITUTION` is **unproducible**: the generator raises
 `UnproducibleCertificate`. The schema encodes the same constraint independently, so
 a hand-authored certificate that violates it fails validation.
 

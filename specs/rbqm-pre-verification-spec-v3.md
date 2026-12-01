@@ -7,7 +7,7 @@
 **Author:** Steven Thompson, NexTrial.ai
 **Date:** June 2026
 **Source of truth:** [papers/regulatory-validation-framework-v3.md](../papers/regulatory-validation-framework-v3.md), §3.0 and §4.3
-**AI-Assisted — Human Review Required**
+**AI-Assisted, Human Review Required**
 
 > Supersedes [rbqm-pre-verification-spec-v1.md](rbqm-pre-verification-spec-v1.md).
 > The v1.0 three-dimension (site / protocol / population) composite model is
@@ -22,7 +22,7 @@
 ## 1. Purpose
 
 Before a proposal reaches the verification gates, it passes through a risk-based
-quality management **pre-gate**. The pre-gate does not check conformance — it is
+quality management **pre-gate**. The pre-gate does not check conformance. It is
 not a fourth gate. It performs a different function: it **classifies the
 decision's risk**, and that classification governs how the rest of the pipeline
 behaves. The class it assigns is **frozen into the proof certificate at decision
@@ -54,7 +54,7 @@ The classification follows a chain the regulatory world already accepts.
 
 ## 3. The Two-Factor Classification
 
-A decision is assigned to a class by a two-factor logic — the same two factors the
+A decision is assigned to a class by a two-factor logic, the same two factors the
 FDA's draft AI guidance uses to size model risk.
 
 - **Model influence.** How much the AI-assisted output drives the decision relative
@@ -82,8 +82,8 @@ is the normative content of [reference/risk-taxonomy-v1.json](../reference/risk-
 ### 3.1 Operational inputs (carried from v1.0)
 
 The model-influence and decision-consequence scores may be informed by the three
-operational risk dimensions of v1.0 — **site risk**, **protocol risk**, and
-**population risk** — which remain useful evidence for sizing consequence and
+operational risk dimensions of v1.0, **site risk**, **protocol risk**, and
+**population risk**: which remain useful evidence for sizing consequence and
 influence. They are inputs to the two-factor score, not a separate composite. The
 v1.0 dimension assessments and the cold-start handling are retained in
 [rbqm-pre-verification-spec-v1.md](rbqm-pre-verification-spec-v1.md).

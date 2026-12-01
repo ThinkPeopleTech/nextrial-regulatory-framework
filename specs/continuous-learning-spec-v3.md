@@ -7,7 +7,7 @@
 **Author:** Steven Thompson, NexTrial.ai
 **Date:** June 2026
 **Source of truth:** [papers/regulatory-validation-framework-v3.md](../papers/regulatory-validation-framework-v3.md), §5
-**AI-Assisted — Human Review Required**
+**AI-Assisted, Human Review Required**
 
 > New in v3.0. This specification develops paper §5, "Validation Under Continuous
 > Learning: Proof Binds to a State, Not a Model." It does not introduce any
@@ -22,9 +22,9 @@ same way the system is. The whole of this specification follows from one princip
 **proof binds to a state, not to a model.**
 
 A verification certificate establishes what was true of a specific system state at a
-specific time. The moment a system keeps learning after a human attests — through a
+specific time. The moment a system keeps learning after a human attests, through a
 model or adapter update, a changed retrieval corpus, a drifted threshold, a revised
-prompt or policy, or a new jurisdiction ruleset version — the deployed system
+prompt or policy, or a new jurisdiction ruleset version, the deployed system
 diverges from the certified one. The certificate does not become wrong; it becomes
 **stale**, silently. The danger is not a visible error; it is the absence of one.
 
@@ -41,8 +41,8 @@ A **state** is the full configuration the gates depend on:
 - the jurisdiction ruleset version.
 
 A change to any of these is a **new state**. Each output is bound to the exact state
-in force when it was produced, through a **signed state fingerprint** — a hash of
-the certified configuration — recorded in a bi-temporal lineage entry.
+in force when it was produced, through a **signed state fingerprint**, a hash of
+the certified configuration, recorded in a bi-temporal lineage entry.
 
 **State binding and continuous divergence check.** The running state's fingerprint
 is checked **continuously** against the certified fingerprint, and a mismatch
@@ -88,7 +88,7 @@ pre-gate assigned and froze into Property 5, under the named, versioned taxonomy
 **`nxt-rbqm-risk-taxonomy@1.0`** ([reference/risk-taxonomy-v1.json](../reference/risk-taxonomy-v1.json)).
 High-risk (CRITICAL / HIGH) decisions force supersession and human re-attestation on
 any material change; lower-risk (MODERATE / LOW) decisions permit wider automated
-variance within the envelope. The floor is set by risk class, not by convenience —
+variance within the envelope. The floor is set by risk class, not by convenience,
 this is what prevents alert fatigue without lowering the floor.
 
 **Model/adapter updates.** A model or adapter update is the most consequential state
@@ -101,7 +101,7 @@ model change, and risk assessment can raise the bar above it but cannot waive it
 
 ## 5. Context of Use
 
-Each proof is bounded within a declared **context of use** — the description of
+Each proof is bounded within a declared **context of use**, the description of
 where and for what a given capability is trusted. The context of use bounds what a
 verification warrants, so the certificate carries not only a result but the scope
 within which that result holds. The validation tier required scales with the stakes
@@ -127,7 +127,7 @@ framework therefore tracks **two clocks** for any AI-assisted decision.
   certificate referenced.
 
 **Both must hold for an output to be defensible today.** A reference change does not
-make the original proof wrong — the certificate remains a valid proof against the
+make the original proof wrong, the certificate remains a valid proof against the
 rules in force when the decision was made (which §3 preserves). What a reference
 change puts in question is **legitimacy**: whether a decision still in execution
 remains compliant under the current rules.
@@ -136,7 +136,7 @@ remains compliant under the current rules.
 
 A change of either kind resolves to the same cascade: it propagates to the decisions
 that depend on it, re-runs their verification, re-assesses their risk class, and
-surfaces re-certification and principal-investigator re-attestation as it happens —
+surfaces re-certification and principal-investigator re-attestation as it happens,
 in real time, not at the next scheduled review. From an automatic re-verification
 against a changed rule, three things follow:
 
@@ -196,7 +196,7 @@ under learning must therefore **test explicitly for re-correlation**, not merely
 confirm that each gate still passes on its own.
 
 Evidencing the independence of verification substrates over time is, as far as we
-know, an open problem — as are how a state is best defined for divergence detection,
+know, an open problem, as are how a state is best defined for divergence detection,
 and how a change envelope should be specified and approved. These are presented as
 open (paper §5.6, §9.1) rather than quietly relied upon.
 
@@ -207,7 +207,7 @@ open (paper §5.6, §9.1) rather than quietly relied upon.
 | Version | Date | Changes |
 |---|---|---|
 | 3.1 | December 2026 | §6.2 added: pointer to the standing-at-use specification. No other change. |
-| 3.0 | June 2026 | New. State fingerprint / state binding, predetermined change envelope, context of use, two-clocks model (state currency + reference currency), bi-temporal lineage, and the re-correlation open problem — all from paper §5; re-attestation rigor indexed to `nxt-rbqm-risk-taxonomy@1.0`. |
+| 3.0 | June 2026 | New. State fingerprint / state binding, predetermined change envelope, context of use, two-clocks model (state currency + reference currency), bi-temporal lineage, and the re-correlation open problem: all from paper §5; re-attestation rigor indexed to `nxt-rbqm-risk-taxonomy@1.0`. |
 
 ---
 

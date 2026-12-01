@@ -22,7 +22,7 @@ The framework is built on one foundational principle:
 
 **A regulated clinical decision must be reconstructible, from source data through decision logic to rule application, at the moment an inspector asks for it.**
 
-Confidence scores cannot do this. Proof certificates can.
+A confidence score cannot do this, because the model that produced the output also produced the score. A proof certificate can.
 
 A platform that holds those certificates is a **system of evidence**. Its job is to record who decided what, against which rule, and to answer at any later moment whether that decision still stands.
 
@@ -95,7 +95,7 @@ The framework answers that at the moment of use, from the record:
 Four rules carry the weight:
 
 - **Standing is derived, never stored.** It is computed at each use from the sealed record, so it cannot go stale and nothing sealed is overwritten.
-- **Three states, no score.** There is no "probably preserved".
+- **Three states, no score.** A package is preserved, defeated, or unresolved. Nothing is "probably preserved".
 - **Every attempt writes a receipt**, served or refused. A refusal is evidence that the control operated.
 - **No receipt, no delivery.** If the receipt cannot be written, nothing is served.
 
@@ -207,7 +207,7 @@ The boundary is explicit. See [BOUNDARY.md](BOUNDARY.md) for the complete deline
 | United States | 21 CFR Parts 11, 50, 54, 56, 312; ICH E6(R3); CSA; PCCP | v3.0 |
 | Brazil | Lei 14.874/2024, RDC 945/2024, LGPD, CFM 2.454/2026, SINEP | v3.0 |
 | India | NDCTR 2019, DPDP Act 2023, ICMR Guidelines | v3.0 |
-| European Union | EU AI Act 2024/1689 (Art. 9–14), EU CTR 536/2014 | v3.0 |
+| European Union | EU AI Act 2024/1689 (Art. 9-14), EU CTR 536/2014 | v3.0 |
 | ICH | E6(R3), E8(R1), Q9(R1) | v3.0 |
 | Canada / Japan / Australia | Not yet mapped | Contributions welcome |
 

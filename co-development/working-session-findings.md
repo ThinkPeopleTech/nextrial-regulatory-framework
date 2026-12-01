@@ -3,9 +3,9 @@
 **Repository:** nextrial-regulatory-framework
 **Document:** co-development/working-session-findings.md
 **Version:** 3.0
-**Session 1:** May 14, 2026 — 15 practitioners, 60 minutes
+**Session 1:** May 14, 2026, 15 practitioners, 60 minutes
 **Source of truth:** [papers/regulatory-validation-framework-v3.md](../papers/regulatory-validation-framework-v3.md), acknowledgments and §3.0, §4.3, §5
-**AI-Assisted — Human Review Required**
+**AI-Assisted, Human Review Required**
 
 ---
 
@@ -23,7 +23,7 @@ session's recorded tallies among the 15 participants.
 
 ## The four signals
 
-### Signal 1 — The gate that runs on every change is what makes validation real
+### Signal 1: The gate that runs on every change is what makes validation real
 
 **Contributor:** Gourav Pandey (Principal Manager, R&D GMP Quality).
 **What it changed.** The distinction between an organization that *has* a validation
@@ -36,7 +36,7 @@ the difference between describing the discipline and being bound by it
 paper; the regression-battery floor in
 [continuous-learning-spec-v3.md](../specs/continuous-learning-spec-v3.md) §4).
 
-### Signal 2 — Validation must be commensurate to patient risk
+### Signal 2: Validation must be commensurate to patient risk
 
 **Contributor:** Paul Hanson (change-control practice).
 **What it changed.** Change control and validation rigor should be scaled to patient
@@ -45,7 +45,7 @@ the **design layer** and indexing gate rigor, re-verification cadence, and
 attestation to a frozen risk class
 ([rbqm-pre-verification-spec-v3.md](../specs/rbqm-pre-verification-spec-v3.md) §4).
 
-### Signal 3 — Scope re-test rigor to the risk assessment itself
+### Signal 3: Scope re-test rigor to the risk assessment itself
 
 **Contributor:** Jim Taylor.
 **What it changed.** The rigor of re-testing under change should be a function of the
@@ -55,7 +55,7 @@ supersession and human re-attestation on any material change; lower-risk decisio
 permit wider automated variance within the predetermined change envelope
 ([continuous-learning-spec-v3.md](../specs/continuous-learning-spec-v3.md) §4).
 
-### Signal 4 — Mandatory regression testing as a permanent floor
+### Signal 4: Mandatory regression testing as a permanent floor
 
 **Contributor:** Thane Carson.
 **What it changed.** A model or adapter update must pass a regression battery against
@@ -71,7 +71,7 @@ because a small change can alter behavior far from where it was made
 Quantitative results recorded during the session. Counts sum to the 15
 participants; where a question allowed abstention, abstentions are shown.
 
-### Poll 1 — Which open question is the most important to resolve first?
+### Poll 1: Which open question is the most important to resolve first?
 
 | Option | Votes |
 |---|---|
@@ -83,28 +83,28 @@ participants; where a question allowed abstention, abstentions are shown.
 *Consensus signal:* the encoding-certification question was ranked first by a
 majority and now **leads** [open-questions.md](open-questions.md).
 
-### Poll 2 — Is "evidence, not substitution" the right default for the certificate?
+### Poll 2: Is "evidence, not substitution" the right default for the certificate?
 
 | Option | Votes |
 |---|---|
-| Yes — substitution should be the exception, never the default | 13 |
+| Yes: substitution should be the exception, never the default | 13 |
 | Only for lower-risk classes | 2 |
 | No | 0 |
 
 *Outcome:* Property 8 defaults to EVIDENCE; substitution is prohibited by
 construction for CRITICAL and HIGH.
 
-### Poll 3 — Should attestation collapse to two levels (drop the v1 third level)?
+### Poll 3: Should attestation collapse to two levels (drop the v1 third level)?
 
 | Option | Votes |
 |---|---|
-| Yes — two levels (qualified reviewer; responsible PI / delegated equivalent) | 11 |
+| Yes: two levels (qualified reviewer; responsible PI / delegated equivalent) | 11 |
 | Keep three levels | 3 |
 | Undecided | 1 |
 
 *Outcome:* attestation resolved to **two** levels in v3.0.
 
-### Poll 4 — How soon is broader cross-jurisdictional acceptance plausible, given a shared framework?
+### Poll 4: How soon is broader cross-jurisdictional acceptance plausible, given a shared framework?
 
 | Option | Votes |
 |---|---|
@@ -120,11 +120,11 @@ single biggest barrier (carried into open question Q5).
 
 ## Qualitative themes
 
-- **Provenance is where trust lives**, not data readiness — the bi-temporal lineage
+- **Provenance is where trust lives**, not data readiness: the bi-temporal lineage
   was seen as the operational core, not a footnote.
-- **The human-oversight platitude trap** — a signature attests to nothing unless the
+- **The human-oversight platitude trap**: a signature attests to nothing unless the
   boundary statement says what was and was not checked.
-- **Jurisdiction as a first-class dimension** — a new jurisdiction is a new scoped
+- **Jurisdiction as a first-class dimension**: a new jurisdiction is a new scoped
   ruleset, not a new platform.
 
 ---
