@@ -2,7 +2,7 @@
 
 **Repository:** nextrial-regulatory-framework  
 **Version:** 3.1  
-**AI-Assisted — Human Review Required**
+**AI-Assisted, Human Review Required**
 
 ---
 
@@ -10,7 +10,7 @@
 
 Clinical trial AI is moving faster than the regulatory guidance that governs it. The result is a fragmented, inconsistent, and often undocumented set of practices that vary by sponsor, CRO, site, and jurisdiction.
 
-This framework is an attempt to change that — to build a shared, open, auditable standard for how AI systems in clinical trials get verified. Not a vendor standard. Not a trade association white paper. An actual specification with schemas, test cases, and formal properties that practitioners can implement, challenge, and improve.
+This framework is a shared, open, auditable standard for how AI systems in clinical trials get verified. It comes with schemas, test cases, and formal properties that practitioners can implement, challenge, and improve.
 
 The standard is open. The implementations that satisfy it are not.
 
@@ -53,7 +53,7 @@ Beyond the open questions, we welcome:
 
 ### Contribution Types
 
-**Type 1 — Issue (Question, Challenge, Gap)**
+**Type 1: Issue (Question, Challenge, Gap)**
 
 Use GitHub Issues to:
 - Ask a question about the specification
@@ -62,12 +62,12 @@ Use GitHub Issues to:
 - Report an inconsistency between specifications
 
 Label your issue:
-- `question` — you need clarification
-- `gap` — you've identified something missing
-- `challenge` — you disagree with something and have an argument
-- `inconsistency` — two specs conflict
+- `question`: you need clarification
+- `gap`: you've identified something missing
+- `challenge`: you disagree with something and have an argument
+- `inconsistency`: two specs conflict
 
-**Type 2 — Discussion (Open Question Input)**
+**Type 2: Discussion (Open Question Input)**
 
 Use GitHub Discussions for:
 - Input on the six open questions
@@ -75,7 +75,7 @@ Use GitHub Discussions for:
 - Regulatory interpretation debate
 - Working session follow-up
 
-**Type 3 — Pull Request (Specification Change)**
+**Type 3: Pull Request (Specification Change)**
 
 Use Pull Requests to:
 - Propose changes to existing specifications
@@ -100,19 +100,19 @@ All issues and discussions are reviewed by the NexTrial.ai team within 10 busine
 
 ### For Pull Requests
 
-**Step 1 — Automated validation**  
+**Step 1: Automated validation**  
 Schema changes are validated against the reference test harness. PRs that break existing test cases will not be merged without resolution.
 
-**Step 2 — Technical review**  
+**Step 2: Technical review**  
 PRs are reviewed by at least one NexTrial.ai team member for technical accuracy.
 
-**Step 3 — Regulatory review**  
+**Step 3: Regulatory review**  
 PRs that affect compliance claims are reviewed against the cited regulatory basis. We may request additional citations or documentation.
 
-**Step 4 — Working session**  
+**Step 4: Working session**  
 Significant changes (major spec revisions, new architecture layers) are taken to the co-development working session for community input before acceptance.
 
-**Step 5 — Merge or decline**  
+**Step 5: Merge or decline**  
 Accepted PRs are merged with attribution in the change log. Declined PRs receive written explanation.
 
 ---
@@ -149,7 +149,7 @@ Contributions that are primarily promotional, that cite proprietary data without
 
 By submitting a pull request to this repository, you agree to the following:
 
-1. You have the right to submit the contribution — it is your original work or you have the necessary rights to contribute it.
+1. You have the right to submit the contribution: it is your original work or you have the necessary rights to contribute it.
 2. You grant NexTrial.ai and all users of this repository a perpetual, worldwide, non-exclusive, royalty-free license to use, reproduce, modify, and distribute your contribution under the Apache 2.0 license.
 3. You understand that your contribution may be incorporated into the specification and that the specification may be implemented in proprietary products by any party.
 4. You are not submitting anything that is confidential, trade secret, or otherwise subject to a non-disclosure obligation that prohibits this contribution.
@@ -177,4 +177,4 @@ Questions about the NexTrial.ai production implementation: this repository cover
 ---
 
 *This CONTRIBUTING.md is published under Apache 2.0.*  
-*NexTrial.ai — "The standard is open. The implementation is NexTrial's."*
+*NexTrial.ai: "The standard is open. The implementation is NexTrial's."*

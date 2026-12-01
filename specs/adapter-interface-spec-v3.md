@@ -7,14 +7,14 @@
 **Author:** Steven Thompson, NexTrial.ai
 **Date:** June 2026
 **Source of truth:** [papers/regulatory-validation-framework-v3.md](../papers/regulatory-validation-framework-v3.md), §3.1; [specs/proof-certificate-spec-v3.md](proof-certificate-spec-v3.md)
-**AI-Assisted — Human Review Required**
+**AI-Assisted, Human Review Required**
 
 > Supersedes [adapter-interface-spec-v1.md](adapter-interface-spec-v1.md). The v1.0
 > interface returned a v1 four-property certificate shape with a three-level
 > attestation recommendation. This v3.0 revision aligns the adapter to the v3
 > eight-property proof certificate ([proof-certificate-spec-v3.md](proof-certificate-spec-v3.md),
 > [reference/proof-certificate.schema.json](../reference/proof-certificate.schema.json)):
-> a Gate 1 determination that supplies Properties 1–3, a PASS/FAIL/REQUIRES_REVIEW
+> a Gate 1 determination that supplies Properties 1-3, a PASS/FAIL/REQUIRES_REVIEW
 > result, and two attestation levels.
 
 ---
@@ -31,11 +31,11 @@ It defines the **interface only**, not how any adapter implements compliance
 checking. An adapter **verifies; it does not generate.** Consistent with the
 architecture, an adapter is:
 
-- **Deterministic** — same input + same adapter version = same result.
-- **Version-controlled** — every adapter version is independently auditable.
-- **Independently executable** — runnable standalone, with no access to any model,
+- **Deterministic**: same input + same adapter version = same result.
+- **Version-controlled**: every adapter version is independently auditable.
+- **Independently executable**: runnable standalone, with no access to any model,
   weights, training data, or the broader system.
-- **Jurisdiction-specific** — each adapter covers exactly one jurisdiction; a rule is
+- **Jurisdiction-specific**: each adapter covers exactly one jurisdiction; a rule is
   a rule regardless of source (regulation, protocol, SOP, jurisdictional requirement).
 
 ---
@@ -180,7 +180,7 @@ certificate conforms to
 ### 4.1 Finding severity
 
 `CRITICAL` and `WARNING` and `INFO` describe the *finding*'s weight for triage. They
-do **not** set the certificate's risk class — that is the RBQM pre-gate's role
+do **not** set the certificate's risk class. That is the RBQM pre-gate's role
 (Property 5). The adapter never declares a substitution; Property 8 defaults to
 EVIDENCE and substitution is prohibited by construction for CRITICAL/HIGH risk
 classes at Gate 3.
@@ -193,8 +193,8 @@ An adapter must be deterministic: same input + same adapter version ⇒ identica
 `result`, identical `findings` (including order), identical `summary`. Adapters must
 not make external API calls, use probabilistic/statistical reasoning to classify
 findings, incorporate model outputs in the determination logic, or use random seeds.
-Time-dependence is permitted for one purpose only — expiry checks against the
-`evaluation_date` passed in the input (never the system clock) — with a deterministic
+Time-dependence is permitted for one purpose only, expiry checks against the
+`evaluation_date` passed in the input (never the system clock), with a deterministic
 expiration rule and the evaluation date recorded in lineage.
 
 ---
@@ -217,7 +217,7 @@ records the version used), consistent with reference-currency tracking in
   not make determinations for another jurisdiction, reference another adapter's
   ruleset, or combine requirements across jurisdictions. Cross-jurisdiction analysis
   is separate per-jurisdiction invocations.
-- **Operational independence.** An adapter runs standalone — without the broader
+- **Operational independence.** An adapter runs standalone: without the broader
   system, without any model (LLM, classifier, neural network), without network
   access (regulatory reference data is embedded), and without a UI. An adapter that
   cannot run as a standalone command-line tool against a test input does not satisfy
@@ -244,12 +244,12 @@ The v3 reference layer for this interface lives under
 [../reference/](../reference/) and [../validation/](../validation/):
 
 - [reference/proof-certificate.schema.json](../reference/proof-certificate.schema.json)
-  — the schema the assembled certificate must satisfy.
-- [reference/generate_certificate.py](../reference/generate_certificate.py) — a
+: the schema the assembled certificate must satisfy.
+- [reference/generate_certificate.py](../reference/generate_certificate.py), a
   runnable, architecture-neutral generator that emits a conforming certificate from a
   decision descriptor.
 - [validation/validate.py](../validation/validate.py) +
-  [validation/run_tests.py](../validation/run_tests.py) — the conformance checker that
+  [validation/run_tests.py](../validation/run_tests.py), the conformance checker that
   validates a claimed certificate against the schema and the cross-property rules,
   with no model access.
 
@@ -264,7 +264,7 @@ are part of the NexTrial.ai production implementation and are out of scope here;
 Carried to [co-development/open-questions.md](../co-development/open-questions.md):
 third-party **adapter certification** (who certifies conformance), **multi-jurisdiction**
 document handling (per-jurisdiction calls vs a rollup), and **regulatory-change lag**
-(the interval between a rule changing and an adapter version being updated) — the last
+(the interval between a rule changing and an adapter version being updated), the last
 a facet of reference currency (Q8, and continuous-learning §6).
 
 ---
@@ -273,11 +273,11 @@ a facet of reference currency (Q8, and continuous-learning §6).
 
 | Version | Date | Changes |
 |---|---|---|
-| 3.0 | June 2026 | Aligned to the eight-property proof certificate: Gate 1 output supplies Properties 1–3; result enum PASS/FAIL/REQUIRES_REVIEW; risk class deferred to the RBQM pre-gate under `nxt-rbqm-risk-taxonomy@1.0`; two attestation levels (no Level 3); rule_source and ruleset snapshot on each finding. |
+| 3.0 | June 2026 | Aligned to the eight-property proof certificate: Gate 1 output supplies Properties 1-3; result enum PASS/FAIL/REQUIRES_REVIEW; risk class deferred to the RBQM pre-gate under `nxt-rbqm-risk-taxonomy@1.0`; two attestation levels (no Level 3); rule_source and ruleset snapshot on each finding. |
 | 1.0 | May 2026 | Initial interface contract (superseded). |
 
 ---
 
-*This specification is published under Apache 2.0. It defines an interface contract —
+*This specification is published under Apache 2.0. It defines an interface contract,
 not an implementation. See [BOUNDARY.md](../BOUNDARY.md) for the boundary between this
 open standard and the NexTrial.ai production implementation.*

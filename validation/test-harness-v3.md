@@ -1,4 +1,4 @@
-# Validation Test Harness — Reference Test Cases v3.0
+# Validation Test Harness: Reference Test Cases v3.0
 
 **Repository:** nextrial-regulatory-framework
 **Document:** validation/TEST-HARNESS-001
@@ -7,7 +7,7 @@
 **Author:** Steven Thompson, NexTrial.ai
 **Date:** June 2026
 **Source of truth:** [papers/regulatory-validation-framework-v3.md](../papers/regulatory-validation-framework-v3.md), §4; [specs/proof-certificate-spec-v3.md](../specs/proof-certificate-spec-v3.md)
-**AI-Assisted — Human Review Required**
+**AI-Assisted, Human Review Required**
 
 > Supersedes [test-harness-v1.md](test-harness-v1.md).
 
@@ -17,7 +17,7 @@
 
 This is the **architecture-neutral conformance checker**. It validates a *claimed*
 proof certificate against (1) the normative JSON Schema and (2) the cross-property
-rules the schema cannot express — **with no access to any model, weights, training
+rules the schema cannot express, **with no access to any model, weights, training
 data, retrieval corpus, or architectural internal**. A third party can run it
 against a certificate without the system that produced it. That is the property
 that lets one authority examine another's decision (paper §6.2, §8.1).
@@ -54,7 +54,7 @@ attestation level 1/2), the four boundary sub-objects, and the conditional that
 2. Minimum attestation level for the frozen class: CRITICAL/HIGH require Level 2
    (an under-attested certificate is rejected).
 3. Top-level `result` must agree with the verification-operation result
-   (Property 3) — a summary mismatch is rejected.
+   (Property 3), a summary mismatch is rejected.
 4. Recorded re-verification cadence (Property 5) must match the taxonomy cadence
    for the frozen class.
 
