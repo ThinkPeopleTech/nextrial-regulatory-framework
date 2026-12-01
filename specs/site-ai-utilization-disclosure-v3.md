@@ -197,7 +197,11 @@ Carried from the paper (§9) and prior co-development:
 1. **Rubber-stamp risk** — distinguishing substantive Level 1/Level 2 review from a
    rubber-stamp in the audit trail.
 2. **Delegation** — the conditions under which Level 2 may be discharged by a
-   delegated equivalent, and how delegation is documented.
+   delegated equivalent, and how delegation is documented. The v3.1 position is in
+   [standing-at-use-spec-v3.1.md](standing-at-use-spec-v3.1.md) §8: the accountable
+   organisation assigns authority; the certificate records who attested, and does
+   not adjudicate entitlement. What remains open is tracked as Q9 in
+   [open-questions.md](../co-development/open-questions.md).
 3. **Escalation enforcement and arbitration (§9.6)** — who arbitrates a breach, and
    what aggregate signal warrants regulatory attention.
 

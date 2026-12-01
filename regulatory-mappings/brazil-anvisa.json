@@ -16,7 +16,7 @@
       "id": "BR-001",
       "citation": "Lei 14.874/2024",
       "title": "Lei de Pesquisa Clínica / Clinical Research Law",
-      "gate_mapping": "Gate 1 — CFM-1 Verification",
+      "gate_mapping": "Gate 1 — Deterministic compliance verification",
       "effective_date": "2024-06-07",
       "relevance": "Brazil's primary clinical research law. Governs all aspects of clinical trial conduct including ethics approval, informed consent, post-trial access, and AI use in clinical contexts.",
       "key_requirements": [
@@ -51,7 +51,7 @@
       "id": "BR-002",
       "citation": "RDC 945/2024",
       "title": "Resolução da Diretoria Colegiada 945 — Clinical Trial Dossier Requirements",
-      "gate_mapping": "Gate 1 — CFM-1 Verification",
+      "gate_mapping": "Gate 1 — Deterministic compliance verification",
       "effective_date": "2024-01-01",
       "relevance": "Governs the structure and content of clinical trial dossiers submitted to ANVISA.",
       "key_requirements": [
@@ -80,7 +80,7 @@
       "id": "BR-003",
       "citation": "Resolução CNS 466/2012 and 580/2018",
       "title": "CEP/CONEP Ethics Review — Foundational Guidelines",
-      "gate_mapping": "Gate 1 — CFM-1 Verification",
+      "gate_mapping": "Gate 1 — Deterministic compliance verification",
       "relevance": "Governs ethics review by CEP (site-level) and CONEP (national-level). International and multicenter trials require CONEP review in addition to CEP.",
       "key_requirements": [
         {
@@ -133,7 +133,7 @@
       "id": "BR-005",
       "citation": "LGPD — Lei Geral de Proteção de Dados (Lei 13.709/2018)",
       "title": "General Data Protection Law",
-      "gate_mapping": "Gate 1 — CFM-1 Verification",
+      "gate_mapping": "Gate 1 — Deterministic compliance verification",
       "relevance": "Brazil's data privacy law. Clinical trial data involving Brazilian participants is subject to LGPD. Applies to AI systems processing participant data.",
       "key_requirements": [
         {

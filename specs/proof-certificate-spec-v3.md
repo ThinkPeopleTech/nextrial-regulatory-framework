@@ -296,10 +296,17 @@ state in force when the decision was made.
   hash must match the content at any future verification. Each entry is signed with
   a FIPS-approved hash (SHA-256 under FIPS 180-4 or HMAC-SHA-256 under FIPS 198-1).
 - **Supersede, do not delete.** When a determination changes — because the system
-  changed (state currency) or a referenced rule changed (reference currency) — the
-  prior certificate is set to `SUPERSEDED`, a new certificate is generated, and
-  both are retained in the lineage. A decision made under an earlier state stays
-  defensible years later because that state's certificate is preserved intact.
+  changed (state currency) or a referenced rule changed (reference currency) — a
+  new certificate is generated that names the certificate it supersedes
+  (`lineage.supersedes_certificate_id`), and both are retained in the lineage. The
+  prior certificate is not edited: that it has been superseded is read from the
+  lineage, not written onto the sealed record. A decision made under an earlier
+  state stays defensible years later because that state's certificate is preserved
+  intact.
+- **Standing is checked at use.** Whether a sealed sign-off still covers an
+  artifact at the moment it is exported or relied on is derived at that moment,
+  and every attempt leaves a use receipt. See
+  [standing-at-use-spec-v3.1.md](standing-at-use-spec-v3.1.md).
 - **Bi-temporal lineage.** Every lineage entry carries **valid-time** (when the
   state/value was in force) and **transaction-time** (when the record was written),
   enabling an as-of reconstruction of any decision exactly as it stood when made.
@@ -342,6 +349,7 @@ Carried from the paper (§9):
 
 | Version | Date | Changes |
 |---|---|---|
+| 3.1 | December 2026 | §6 clarified: supersession is recorded on the new certificate and read from the lineage, so no sealed certificate is edited. Pointer added to the standing-at-use specification. The eight properties are unchanged. |
 | 3.0 | June 2026 | Eight-property certificate aligned to the framework paper and FDA filing. Property 7 = ACCEPT/REJECT/ASK with challenge, mitigate-and-rerun, override rationale, and escalation destination. Property 8 = evidence-not-substitution, default EVIDENCE, substitution prohibited for CRITICAL/HIGH. Property 5 carries a named, versioned risk taxonomy by identifier. Two attestation levels. |
 | 1.0 | May 2026 | Initial four-property specification (superseded). |
 

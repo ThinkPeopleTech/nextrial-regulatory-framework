@@ -2,7 +2,7 @@
 
 **Repository:** nextrial-regulatory-framework
 **Document:** TGA-SPEC-001
-**Version:** 3.0, FDA-Filing-Aligned Revision
+**Version:** 3.1 (v3.0 FDA-Filing-Aligned Revision, amended December 2026)
 **Status:** Published
 **Author:** Steven Thompson, NexTrial.ai
 **Date:** June 2026
@@ -44,7 +44,7 @@ AI-assisted proposal
 └───────────────────────────────────────────────┘
         │
         ▼  Gate 1 — Deterministic compliance verification  → Property 1
-        ▼  Gate 2 — Formal structural proof                → Property 3
+        ▼  Gate 2 — Structural proof                       → Property 3
         ▼  Gate 3 — Human oversight & attestation          → Properties 4, 6, 7, 8
         │
         ▼
@@ -66,7 +66,7 @@ Classification is two-factor — **model influence × decision consequence**, ea
 scored high/medium/low — placing the decision into one of four classes (CRITICAL,
 HIGH, MODERATE, LOW). The class is recorded under the **named, versioned taxonomy
 `nxt-rbqm-risk-taxonomy@1.0`** ([reference/risk-taxonomy-v1.json](../reference/risk-taxonomy-v1.json)),
-the same identifier the schema and the Lean type use. Full detail:
+the same identifier the schema uses. Full detail:
 [rbqm-pre-verification-spec-v3.md](rbqm-pre-verification-spec-v3.md).
 
 The frozen class **parameterizes** the rest of the pipeline: the rigor applied at
@@ -102,12 +102,15 @@ regime for each.
 
 ---
 
-## 4. Gate 2 — Formal Structural Proof
+## 4. Gate 2 — Structural Proof
 
 The second gate is a formal, machine-checkable proof of the structural integrity and
 logical form of the determination, deterministic and reproducible, producing a proof
-artifact sufficient for **Property 3** (the Lean encoding is
-[lean4/ProofCertificate.lean](../lean4/ProofCertificate.lean)).
+artifact sufficient for **Property 3**. The gate is specified by what it must
+establish, not by the tool that establishes it: any deterministic, reproducible,
+independently re-runnable structural check satisfies it. The repository ships no
+proof-assistant code; the structural rules it can check today are the schema and the
+cross-property rules in [validation/validate.py](../validation/validate.py).
 
 The honest scope is the source of its strength and the location of its hardest open
 question. The proof verifies **structural** properties — required elements present,
@@ -230,6 +233,7 @@ is the precondition of the output. Decisions carry their certificates.
 | Version | Date | Changes |
 |---|---|---|
 | 3.0 | June 2026 | RBQM pre-gate freezing the risk class into Property 5 under `nxt-rbqm-risk-taxonomy@1.0`; Gate 3 records ACCEPT/REJECT/ASK with challenge and mitigate-and-rerun; two attestation levels (no Level 3); multi-way match, decisions-carry-certificates, and the enforcement principle aligned to the paper. |
+| 3.1 | December 2026 | Gate 2 specified technology-neutrally; the proof-assistant encoding is removed from the repository. Use-time standing added as a companion spec ([standing-at-use-spec-v3.1.md](standing-at-use-spec-v3.1.md)). |
 | 1.0 | May 2026 | Initial three-gate specification (superseded). |
 
 ---

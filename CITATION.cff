@@ -1,0 +1,24 @@
+cff-version: 1.2.0
+message: "If you use this framework, please cite a tagged release so the reference stays fixed."
+title: "Regulatory Validation Framework for AI in Clinical Trials"
+abstract: >-
+  An open standard for verifying AI-assisted decisions in clinical trial
+  activation and execution: an eight-property proof certificate, a risk
+  pre-gate and three uncorrelated verification gates, a use-time standing
+  check with use receipts, and regulatory mappings for four jurisdictions.
+type: software
+authors:
+  - family-names: Thompson
+    given-names: Steven
+    affiliation: NexTrial.ai
+version: "3.1.0"
+date-released: "2026-12-01"
+license: Apache-2.0
+repository-code: "https://github.com/ThinkPeopleTech/nextrial-regulatory-framework"
+keywords:
+  - clinical trials
+  - AI validation
+  - proof certificate
+  - human oversight
+  - regulatory compliance
+  - auditability

@@ -1,0 +1,23 @@
+{
+  "_fixture": "standing-unresolved-lineage-unreadable",
+  "_kind": "derivation",
+  "_exercises": "Lineage cannot be read: refused. Absence of evidence is not evidence of absence.",
+  "_expect_standing": "UNRESOLVED",
+  "_expect_delivered": false,
+  "use_request": {
+    "artifact": {
+      "content_hash": "sha256:5194bb2d5aac11e9fa172e92b4488f4f9223fb5c5f0ac148d1aa9e69b8b872bd",
+      "hash_algorithm": "SHA-256"
+    },
+    "sign_off": {
+      "sign_off_id": "signoff-0001",
+      "signed_content_hash": "sha256:5194bb2d5aac11e9fa172e92b4488f4f9223fb5c5f0ac148d1aa9e69b8b872bd",
+      "recorded_time": "2026-11-20T14:00:00Z",
+      "signer": {
+        "name": "Synthetic Reviewer",
+        "role": "Quality"
+      }
+    },
+    "content_records": null
+  }
+}

@@ -15,7 +15,7 @@
       "id": "IN-001",
       "citation": "New Drugs and Clinical Trials Rules 2019 (NDCTR 2019)",
       "title": "New Drugs and Clinical Trials Rules",
-      "gate_mapping": "Gate 1 — CFM-1 Verification",
+      "gate_mapping": "Gate 1 — Deterministic compliance verification",
       "effective_date": "2019-03-19",
       "relevance": "India's primary regulation governing clinical trials. Replaced Schedule Y of the Drugs and Cosmetics Act. Governs ethics committee review, informed consent, compensation, and regulatory submission requirements.",
       "key_requirements": [
@@ -62,7 +62,7 @@
       "id": "IN-002",
       "citation": "NDCTR 2019 — Ethics Committee Registration and Requirements",
       "title": "Ethics Committee Requirements under NDCTR 2019",
-      "gate_mapping": "Gate 1 — CFM-1 Verification",
+      "gate_mapping": "Gate 1 — Deterministic compliance verification",
       "relevance": "Ethics Committees conducting review for clinical trials must be registered with CDSCO.",
       "key_requirements": [
         {
@@ -86,7 +86,7 @@
       "id": "IN-003",
       "citation": "Digital Personal Data Protection Act 2023 (DPDP Act)",
       "title": "Digital Personal Data Protection Act",
-      "gate_mapping": "Gate 1 — CFM-1 Verification",
+      "gate_mapping": "Gate 1 — Deterministic compliance verification",
       "effective_date": "2023-08-11",
       "relevance": "India's data protection law. Clinical trial data involving Indian participants is subject to DPDP Act. Applies to AI systems processing participant personal data.",
       "key_requirements": [
@@ -139,7 +139,7 @@
       "id": "IN-005",
       "citation": "CDSCO Forms CT-04, CT-06A, CT-03",
       "title": "CDSCO Regulatory Submission Forms",
-      "gate_mapping": "Gate 1 — CFM-1 Verification",
+      "gate_mapping": "Gate 1 — Deterministic compliance verification",
       "relevance": "Specific CDSCO forms required for clinical trial registration, ethics committee applications, and site applications.",
       "key_requirements": [
         {

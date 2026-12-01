@@ -66,7 +66,7 @@
       "id": "EU-002",
       "article": "Article 10",
       "title": "Data and Data Governance",
-      "gate_mapping": "Gate 1 — CFM-1 Verification",
+      "gate_mapping": "Gate 1 — Deterministic compliance verification",
       "requirement_summary": "Training, validation, and testing data for high-risk AI systems must meet quality criteria.",
       "key_provisions": [
         {

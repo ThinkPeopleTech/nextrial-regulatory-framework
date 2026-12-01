@@ -1,0 +1,36 @@
+{
+  "_fixture": "standing-unresolved-broken-link",
+  "_kind": "derivation",
+  "_exercises": "A record supersedes a record that is not in the lineage: refused.",
+  "_expect_standing": "UNRESOLVED",
+  "_expect_delivered": false,
+  "use_request": {
+    "artifact": {
+      "content_hash": "sha256:5194bb2d5aac11e9fa172e92b4488f4f9223fb5c5f0ac148d1aa9e69b8b872bd",
+      "hash_algorithm": "SHA-256"
+    },
+    "sign_off": {
+      "sign_off_id": "signoff-0001",
+      "signed_content_hash": "sha256:5194bb2d5aac11e9fa172e92b4488f4f9223fb5c5f0ac148d1aa9e69b8b872bd",
+      "recorded_time": "2026-11-20T14:00:00Z",
+      "signer": {
+        "name": "Synthetic Reviewer",
+        "role": "Quality"
+      }
+    },
+    "content_records": [
+      {
+        "record_id": "rec-0001",
+        "content_hash": "sha256:5194bb2d5aac11e9fa172e92b4488f4f9223fb5c5f0ac148d1aa9e69b8b872bd",
+        "recorded_time": "2026-11-20T13:55:00Z",
+        "supersedes": null
+      },
+      {
+        "record_id": "rec-0004",
+        "content_hash": "sha256:20bf0476b58d34cece42d14f9f7ee5688b3f6b76d3e58167811ea1f90f900fd9",
+        "recorded_time": "2026-11-26T09:10:00Z",
+        "supersedes": "rec-0099"
+      }
+    ]
+  }
+}

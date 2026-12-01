@@ -2,7 +2,7 @@
 
 **Repository:** nextrial-regulatory-framework
 **Document:** co-development/contributors.md
-**Version:** 3.0
+**Version:** 3.1
 **Source of truth:** [papers/regulatory-validation-framework-v3.md](../papers/regulatory-validation-framework-v3.md), acknowledgments
 **AI-Assisted — Human Review Required**
 
@@ -44,7 +44,7 @@ The risk-stratified validation approach (paper §§3.0, 4.3, 5) reflects:
 ## External reviewers
 
 - **Dominique Chesnais** — adversarial review against the EU AI Act and GxP
-  principles (8 points). See [dominique-critique-response.md](dominique-critique-response.md).
+  principles (8 points).
 - **Brian Burke** — inventor of the ALIGN-AI Framework for EU AI Act conformity
   assessment; reviewed the proof-certificate specification.
 

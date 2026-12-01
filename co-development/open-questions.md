@@ -2,8 +2,8 @@
 
 **Repository:** nextrial-regulatory-framework
 **Document:** co-development/open-questions.md
-**Version:** 3.0
-**Last Updated:** June 2026
+**Version:** 3.1
+**Last Updated:** December 2026
 **Source of truth:** [papers/regulatory-validation-framework-v3.md](../papers/regulatory-validation-framework-v3.md), §9
 **AI-Assisted — Human Review Required**
 
@@ -23,7 +23,7 @@ framework most wants help with.
 
 **Status:** Open — the framework's principal unsolved problem
 **Origin:** Framework paper §9.1; Gate 2 scope (§3.2)
-**Document:** [specs/proof-certificate-spec-v3.md](../specs/proof-certificate-spec-v3.md); [lean4/proof-properties-v3.md](../lean4/proof-properties-v3.md)
+**Document:** [specs/proof-certificate-spec-v3.md](../specs/proof-certificate-spec-v3.md); [specs/three-gate-architecture-v3.md](../specs/three-gate-architecture-v3.md) §4
 
 **The question.** A regulation is human-language prose. A verification operation is
 a computable check. Between them sits a translation. When a regulation is encoded
@@ -165,6 +165,42 @@ change envelope should be specified and approved.
 
 ---
 
+## Q9 — Delegation as a source of change
+
+**Status:** Open (new in v3.1)
+**Origin:** Review of the standing-at-use specification
+**Document:** [specs/standing-at-use-spec-v3.1.md](../specs/standing-at-use-spec-v3.1.md) §7.2, §8
+
+**The case.** A package is signed by a named person. The package does not change.
+Before it is exported, the accountable organisation withdraws or narrows that
+person's delegation. The signature and the content hash are intact. Should the
+export be refused?
+
+**Current position.** The framework does not decide who is entitled to sign. The
+accountable organisation assigns signing authority under its own responsibility
+assignments and answers for the choice. A system of evidence records who signed
+and exactly what they signed. Under v3.1 as specified, the export above is served,
+because the one specified source of change is a later record that supersedes the
+signed content.
+
+Delegation can enter the derivation in one way: the organisation keeps its
+delegation record in a system that can be read, and declares it material to
+release. It is then held to the same rule as the content lineage, and an
+unreadable delegation record resolves to UNRESOLVED.
+
+**What is open.**
+1. Whether a standard should require delegation to be read at use, or leave it to
+   each accountable organisation to declare.
+2. What minimum record of delegation (who, what scope, from when, until when,
+   which version) a system of evidence should be able to read.
+3. How the site-level delegation of duties and a sponsor's signing authority,
+   which are different records kept by different parties, relate when both bear
+   on the same artifact.
+4. What a use receipt should record when entitlement was declared material and
+   could not be established.
+
+---
+
 ## Carried-forward implementation questions (v1.0)
 
 These narrower questions from the v1.0 specifications remain active and feed the
@@ -172,7 +208,7 @@ questions above:
 
 - **Cold-start in RBQM** ([rbqm-pre-verification-spec-v3.md](../specs/rbqm-pre-verification-spec-v3.md) §6) — the minimum data for confident model-influence / decision-consequence scoring at new sites, novel protocols, and rare populations.
 - **Rubber-stamp prevention** ([site-ai-utilization-disclosure-v3.md](../specs/site-ai-utilization-disclosure-v3.md) §6) — distinguishing substantive review from a perfunctory sign-off in the audit trail.
-- **Adapter certification** ([adapter-interface-spec-v1.md](../specs/adapter-interface-spec-v1.md)) — whether and how third-party adapters are certified for conformance.
+- **Adapter certification** ([adapter-interface-spec-v3.md](../specs/adapter-interface-spec-v3.md)) — whether and how third-party adapters are certified for conformance.
 
 ---
 

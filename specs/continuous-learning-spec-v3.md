@@ -152,6 +152,16 @@ against a changed rule, three things follow:
 
 ---
 
+### 6.2 Where the clocks are read with consequence
+
+The cascade tells people early. It depends on a monitor noticing a change and on a
+person acting on the notice. The check that holds if the notice is missed runs at
+the moment a signed artifact is used, and is specified separately in
+[standing-at-use-spec-v3.1.md](standing-at-use-spec-v3.1.md) (added in v3.1, after
+the paper).
+
+---
+
 ## 7. Bi-Temporal Lineage
 
 Every entry in the lineage carries **two timestamps**, not one.
@@ -196,6 +206,7 @@ open (paper §5.6, §9.1) rather than quietly relied upon.
 
 | Version | Date | Changes |
 |---|---|---|
+| 3.1 | December 2026 | §6.2 added: pointer to the standing-at-use specification. No other change. |
 | 3.0 | June 2026 | New. State fingerprint / state binding, predetermined change envelope, context of use, two-clocks model (state currency + reference currency), bi-temporal lineage, and the re-correlation open problem — all from paper §5; re-attestation rigor indexed to `nxt-rbqm-risk-taxonomy@1.0`. |
 
 ---

@@ -1,0 +1,39 @@
+{
+  "_fixture": "invalid-receipt-chained-to-wrong-record",
+  "_kind": "receipt",
+  "_exercises": "A receipt whose parent is not the sign-off it was derived against.",
+  "_expect": "REJECT",
+  "receipt": {
+    "receipt_id": "use-synthetic-0001",
+    "receipt_version": "3.1",
+    "receipt_type": "USE_REFUSED",
+    "standing": "DEFEATED",
+    "artifact": {
+      "content_hash": "sha256:5194bb2d5aac11e9fa172e92b4488f4f9223fb5c5f0ac148d1aa9e69b8b872bd",
+      "hash_algorithm": "SHA-256"
+    },
+    "sign_off": {
+      "sign_off_id": "signoff-0001",
+      "signed_content_hash": "sha256:5194bb2d5aac11e9fa172e92b4488f4f9223fb5c5f0ac148d1aa9e69b8b872bd",
+      "recorded_time": "2026-11-20T14:00:00Z"
+    },
+    "basis": {
+      "records_considered": [
+        "rec-0001",
+        "rec-0002"
+      ],
+      "sources_read": [
+        "CONTENT_LINEAGE"
+      ],
+      "defeating_record": {
+        "record_id": "rec-0002",
+        "content_hash": "sha256:c2306e43a5dacf89615eed34a7a66fb73b78d154ec05be3dbc639e4b6d1c3c64",
+        "recorded_time": "2026-11-26T09:10:00Z"
+      },
+      "unresolved_reason": null
+    },
+    "required_action": "Re-review the current content and record a new sign-off.",
+    "parent_record_id": "signoff-9999",
+    "recorded_time": "2026-11-26T15:44:52Z"
+  }
+}

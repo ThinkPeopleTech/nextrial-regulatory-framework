@@ -15,7 +15,7 @@
       "id": "US-001",
       "citation": "21 CFR Part 11",
       "title": "Electronic Records; Electronic Signatures",
-      "gate_mapping": "Gate 1 — CFM-1 Verification",
+      "gate_mapping": "Gate 1 — Deterministic compliance verification",
       "relevance": "Governs electronic records and signatures in FDA-regulated clinical trials. Any AI-generated output stored as an electronic record must satisfy Part 11 requirements.",
       "key_requirements": [
         {
@@ -48,7 +48,7 @@
       "id": "US-002",
       "citation": "21 CFR Part 50",
       "title": "Protection of Human Subjects",
-      "gate_mapping": "Gate 1 — CFM-1 Verification",
+      "gate_mapping": "Gate 1 — Deterministic compliance verification",
       "relevance": "Governs informed consent. AI-generated informed consent documents and eligibility determinations must satisfy Part 50 requirements.",
       "key_requirements": [
         {
@@ -105,7 +105,7 @@
       "id": "US-003",
       "citation": "21 CFR Part 54",
       "title": "Financial Disclosure by Clinical Investigators",
-      "gate_mapping": "Gate 1 — CFM-1 Verification",
+      "gate_mapping": "Gate 1 — Deterministic compliance verification",
       "relevance": "Requires financial disclosure from clinical investigators. AI systems used in site qualification must verify disclosure compliance.",
       "key_requirements": [
         {
@@ -120,7 +120,7 @@
       "id": "US-004",
       "citation": "21 CFR Part 56",
       "title": "Institutional Review Boards",
-      "gate_mapping": "Gate 1 — CFM-1 Verification",
+      "gate_mapping": "Gate 1 — Deterministic compliance verification",
       "relevance": "Governs IRB composition, operations, and review procedures. AI-generated IRB submissions must satisfy Part 56 completeness requirements.",
       "key_requirements": [
         {
@@ -141,7 +141,7 @@
       "id": "US-005",
       "citation": "21 CFR Part 312",
       "title": "Investigational New Drug Application",
-      "gate_mapping": "Gate 1 — CFM-1 Verification",
+      "gate_mapping": "Gate 1 — Deterministic compliance verification",
       "relevance": "Governs IND applications and clinical investigation of drugs. AI-generated regulatory documents for IND submissions must satisfy Part 312 requirements.",
       "key_requirements": [
         {
@@ -233,7 +233,7 @@
       {
         "property": "Consistent",
         "requirement": "Data must be self-consistent in its time sequence and cross-references",
-        "proof_certificate_mapping": "Gate 2 (Lean4) — version consistency and reference resolution"
+        "proof_certificate_mapping": "Gate 2 (structural verification) — version consistency and reference resolution"
       },
       {
         "property": "Enduring",
