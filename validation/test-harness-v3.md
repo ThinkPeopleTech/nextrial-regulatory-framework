@@ -104,10 +104,50 @@ Summary: 14/14 fixtures matched their expected outcome
 ALL FIXTURES MATCHED EXPECTED OUTCOMES
 ```
 
-## 6. Version History
+## 6. Standing-at-use fixtures (v3.1)
+
+`run_tests.py --all` also runs the 17 fixtures in `fixtures/standing/`, which
+exercise [standing-at-use-spec-v3.1.md](../specs/standing-at-use-spec-v3.1.md).
+
+A **derivation** fixture is a use request. The runner makes one use attempt with
+the reference derivation against an in-memory receipt store, then checks the
+standing, whether anything was delivered, and that exactly one conforming receipt
+was written.
+
+| Fixture | Standing | Delivered | Exercises |
+|---|---|---|---|
+| `standing-preserved` | PRESERVED | yes | Signed content, no later record |
+| `standing-preserved-unrelated-record` | PRESERVED | yes | A later record that does not supersede the signed content |
+| `standing-defeated-amendment` | DEFEATED | no | A later record supersedes the signed content |
+| `standing-defeated-chain` | DEFEATED | no | Two successive changes; the earliest is named |
+| `standing-defeated-artifact-is-successor` | DEFEATED | no | The artifact requested is the amended content |
+| `standing-unresolved-no-sign-off` | UNRESOLVED | no | No sign-off on record |
+| `standing-unresolved-lineage-unreadable` | UNRESOLVED | no | Lineage cannot be read |
+| `standing-unresolved-broken-link` | UNRESOLVED | no | A record supersedes a record not in the lineage |
+| `standing-unresolved-signed-hash-unknown` | UNRESOLVED | no | Signed hash matches no lineage record |
+| `standing-unresolved-bad-timestamp` | UNRESOLVED | no | Unreadable recorded time |
+| `standing-unresolved-cycle` | UNRESOLVED | no | Supersession links form a cycle |
+| `standing-preserved-receipt-write-fails` | PRESERVED | no | **Receipt store unavailable: nothing is delivered** |
+
+A **receipt** fixture is a claimed use receipt, checked against
+`reference/use-receipt.schema.json` and the cross-field rules.
+
+| Fixture | Expect | Exercises |
+|---|---|---|
+| `valid-receipt-refused-defeated` | PASS | A well-formed refusal receipt |
+| `invalid-receipt-served-while-defeated` | REJECT | **Served under defeated standing** |
+| `invalid-receipt-refused-without-action` | REJECT | Refusal that does not say what must happen next |
+| `invalid-receipt-defeated-without-defeating-record` | REJECT | Defeat that does not name the superseding record |
+| `invalid-receipt-chained-to-wrong-record` | REJECT | Parent is not the sign-off the receipt was derived against |
+
+All records in these fixtures are synthetic. The observed run on release was
+`31/31 fixtures matched their expected outcome`.
+
+## 7. Version History
 
 | Version | Date | Changes |
 |---|---|---|
+| 3.1 | December 2026 | 17 standing-at-use fixtures and `check_use_receipt` added; `run_tests.py --all` runs both sets (31 fixtures). |
 | 3.0 | June 2026 | Runnable conformance checker for the eight-property certificate: JSON Schema 2020-12 + cross-property rules; 14 real fixtures replacing the v1 stubs, including the CRITICAL+SUBSTITUTION, under-attested, and missing-property non-conforming cases. |
 | 1.0 | May 2026 | Initial harness (superseded). |
 

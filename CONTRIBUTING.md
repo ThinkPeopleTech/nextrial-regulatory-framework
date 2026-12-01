@@ -1,7 +1,7 @@
 # Contributing to the Regulatory Validation Framework
 
 **Repository:** nextrial-regulatory-framework  
-**Version:** 1.0  
+**Version:** 3.1  
 **AI-Assisted — Human Review Required**
 
 ---
@@ -27,14 +27,13 @@ This repository welcomes contributions from:
 
 ## What We're Building Together
 
-The framework has six open questions that are explicitly unresolved in v1.0. Community input is actively sought on:
+The open questions are kept in one place,
+[`/co-development/open-questions.md`](co-development/open-questions.md), so that
+this guide never carries a stale copy. Three are the most useful places to start:
 
-1. The cold-start problem in RBQM risk classification — what is the minimum site data for meaningful risk assessment?
-2. Dynamic risk reassessment during execution — what triggers a re-classification under Article 9(e)?
-3. Rubber-stamp prevention — how do we distinguish substantive attestation from perfunctory review in the audit trail?
-4. Composite risk matrix logic — should composite classification use additive scoring or the current any-HIGH-equals-HIGH rule?
-5. Adapter certification — should third-party adapters have a certification process? What does it require?
-6. Multi-jurisdiction documents — should the adapter interface support multi-jurisdiction invocation?
+1. **Who certifies the encoding (Q1).** When a regulation is encoded into a computable check, who certifies that the encoding is faithful, and who is accountable when the check is structurally perfect and semantically wrong.
+2. **Delegation as a source of change (Q9).** Whether a withdrawn or narrowed signing delegation should defeat standing at the moment a signed artifact is used.
+3. **Rubber-stamp prevention.** How to distinguish substantive attestation from perfunctory review in the audit trail.
 
 Beyond the open questions, we welcome:
 - Additional regulatory mapping tables (jurisdictions not yet covered: Canada, Japan, Australia, South Korea)
@@ -48,9 +47,9 @@ Beyond the open questions, we welcome:
 
 ### Before You Start
 
-1. Read the full specification set — at minimum, the README, BOUNDARY.md, the proof certificate spec, and the three-gate architecture spec.
+1. Read the full specification set. At minimum: the README, BOUNDARY.md, the proof certificate spec, the three-gate architecture spec, and the standing-at-use spec.
 2. Read the open questions in `/co-development/open-questions.md`.
-3. Read the Dominique Chesnais adversarial review in `/co-development/dominique-critique-response.md` — it models the kind of substantive engagement we're looking for.
+3. Run the conformance harness (`python validation/run_tests.py --all`). A fixture that should fail and does not is one of the most valuable contributions you can make.
 
 ### Contribution Types
 

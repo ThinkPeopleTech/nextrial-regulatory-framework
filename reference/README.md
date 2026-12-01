@@ -8,6 +8,8 @@ This directory is the FDA-artifact reference layer for the framework:
 | [`risk-taxonomy-v1.json`](risk-taxonomy-v1.json) | The named, versioned risk taxonomy (`nxt-rbqm-risk-taxonomy@1.0`), referenced by `$ref` from the schema and bound into Property 5. |
 | [`generate_certificate.py`](generate_certificate.py) | **Artifact B** — a runnable, architecture-neutral generator that emits a conforming certificate from a compact decision descriptor. |
 | [`examples/`](examples/) | Conforming example certificates produced by the generator. |
+| [`use-receipt.schema.json`](use-receipt.schema.json) | The normative JSON Schema (draft 2020-12) for the use receipt (v3.1, [standing-at-use spec](../specs/standing-at-use-spec-v3.1.md)). |
+| [`derive_standing.py`](derive_standing.py) | A runnable, architecture-neutral reference derivation of standing at point of use, with a use-attempt function that writes the receipt before anything is delivered. |
 | [`requirements.txt`](requirements.txt) | Python dependencies (`jsonschema`, `referencing`). |
 
 The conformance checker (**Artifact C**) lives in [`../validation/`](../validation/).
@@ -55,6 +57,24 @@ Substitution is **unavailable by construction for CRITICAL and HIGH** decisions
 `mode = SUBSTITUTION` is **unproducible** — the generator raises
 `UnproducibleCertificate`. The schema encodes the same constraint independently, so
 a hand-authored certificate that violates it fails validation.
+
+## Standing at point of use (v3.1)
+
+```bash
+# Derive standing for one use request and print the receipt it would write
+python derive_standing.py ../validation/fixtures/standing/standing-defeated-amendment.json
+```
+
+`derive_standing(use_request)` is a pure function over three inputs: the artifact
+hash, the sign-off record, and the content lineage. It returns `PRESERVED`,
+`DEFEATED`, or `UNRESOLVED`, and it never raises on bad input: evidence that cannot
+be read is `UNRESOLVED`.
+
+`attempt_use(use_request, write_receipt)` makes one use attempt. It derives
+standing, builds the receipt, writes it through the caller's function, and only
+then reports whether the artifact may be delivered. If the write fails, nothing is
+delivered. The exit code of the CLI is `0` when the artifact would be served and
+`2` when it would be refused.
 
 ## The two examples
 
