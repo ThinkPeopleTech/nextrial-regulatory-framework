@@ -10,7 +10,9 @@
 
 This paper is the canonical source of truth for everything else in the
 repository. The specifications, schema, reference implementation, validation
-harness, and Lean4 definitions all derive from it and must not contradict it.
+and validation harness all derive from it and must not contradict it. Where a later
+repository release adds to the paper, the addition is listed in
+[`../CHANGELOG.md`](../CHANGELOG.md) and marked as post-filing.
 
 ### Figures
 
@@ -31,8 +33,6 @@ pre-gate, so they contradicted the v3.0 model rather than illustrating it.
 
 - **DIA 2026 Poster** — Abstract ID 116114, Poster Session II, June 16, 2026.
   Abstract: [`../DIA_POSTER_ABSTRACT116114-THOMPSON-STEVEN.pdf`](../DIA_POSTER_ABSTRACT116114-THOMPSON-STEVEN.pdf).
-
-- **CAISc 2026 Submission** — July 24–25, 2026. Pending.
 
 ## Published companion writing
 

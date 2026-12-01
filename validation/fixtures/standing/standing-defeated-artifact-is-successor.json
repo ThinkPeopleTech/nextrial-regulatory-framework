@@ -1,0 +1,37 @@
+{
+  "_fixture": "standing-defeated-artifact-is-successor",
+  "_kind": "derivation",
+  "_exercises": "The artifact requested is the amended content, which the sign-off never covered.",
+  "_expect_standing": "DEFEATED",
+  "_expect_delivered": false,
+  "_expect_defeating_record": "rec-0002",
+  "use_request": {
+    "artifact": {
+      "content_hash": "sha256:c2306e43a5dacf89615eed34a7a66fb73b78d154ec05be3dbc639e4b6d1c3c64",
+      "hash_algorithm": "SHA-256"
+    },
+    "sign_off": {
+      "sign_off_id": "signoff-0001",
+      "signed_content_hash": "sha256:5194bb2d5aac11e9fa172e92b4488f4f9223fb5c5f0ac148d1aa9e69b8b872bd",
+      "recorded_time": "2026-11-20T14:00:00Z",
+      "signer": {
+        "name": "Synthetic Reviewer",
+        "role": "Quality"
+      }
+    },
+    "content_records": [
+      {
+        "record_id": "rec-0001",
+        "content_hash": "sha256:5194bb2d5aac11e9fa172e92b4488f4f9223fb5c5f0ac148d1aa9e69b8b872bd",
+        "recorded_time": "2026-11-20T13:55:00Z",
+        "supersedes": null
+      },
+      {
+        "record_id": "rec-0002",
+        "content_hash": "sha256:c2306e43a5dacf89615eed34a7a66fb73b78d154ec05be3dbc639e4b6d1c3c64",
+        "recorded_time": "2026-11-26T09:10:00Z",
+        "supersedes": "rec-0001"
+      }
+    ]
+  }
+}

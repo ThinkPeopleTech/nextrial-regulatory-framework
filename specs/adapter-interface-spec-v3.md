@@ -23,8 +23,8 @@
 
 This specification defines the **interface contract** for the jurisdiction-specific,
 deterministic regulatory-compliance adapters that perform **Gate 1** of the
-verification architecture (the deterministic compliance foundation model, designated
-`CFM-1`; see [three-gate-architecture-v3.md](three-gate-architecture-v3.md) §3). It
+verification architecture (deterministic compliance verification; see
+[three-gate-architecture-v3.md](three-gate-architecture-v3.md) §3). It
 defines what an adapter must expose, what it accepts as input, and what it returns.
 
 It defines the **interface only**, not how any adapter implements compliance

@@ -4,6 +4,68 @@ All notable changes to the Regulatory Validation Framework are documented here.
 The framework paper, [`papers/regulatory-validation-framework-v3.md`](papers/regulatory-validation-framework-v3.md),
 is the source of truth; this changelog tracks the repository artifacts derived from it.
 
+## [3.1.0] — December 2026
+
+Standing at point of use, and a repository clean-up. This release was written
+after the v3.0 framework paper and the public comment it accompanies. It adds to
+them and changes nothing they say; the paper text is untouched.
+
+### Added
+- **`specs/standing-at-use-spec-v3.1.md`**: the check that runs when a signed
+  artifact is used. Standing is derived at use time from the sealed record and is
+  never stored. Three outcomes (PRESERVED, DEFEATED, UNRESOLVED), fail closed on
+  missing or unreadable evidence, a use receipt for every attempt whether served
+  or refused, and no delivery when the receipt cannot be written. One source of
+  change is specified (a later record that supersedes the signed content), with
+  declared extension points.
+- **The authority boundary** (same spec, §8): the accountable organisation assigns
+  signing authority; a system of evidence records who signed and exactly what they
+  signed, and does not adjudicate entitlement.
+- **`reference/use-receipt.schema.json`**: JSON Schema 2020-12 for the use receipt,
+  with the outcome constraints encoded (only PRESERVED is served; DEFEATED names
+  the superseding record; UNRESOLVED states what could not be established).
+- **`reference/derive_standing.py`**: a runnable, clean-room reference derivation
+  and a use-attempt function that enforces "no receipt, no delivery".
+- **`validation/fixtures/standing/`**: 17 fixtures covering the three outcomes,
+  the fail-closed cases, the receipt-store failure, and non-conforming receipts.
+  `validation/validate.py` gains `check_use_receipt`; `run_tests.py --all` runs
+  both fixture sets (31 in total).
+- **Open question Q9**: delegation as a source of change.
+- **`CITATION.cff`**, and a non-endorsement line covering conference presentation
+  and consortium use.
+
+### Changed
+- **Gate 2 is specified technology-neutrally.** It is defined by what it must
+  establish (a deterministic, reproducible, independently re-runnable structural
+  check), not by a named proof assistant.
+- **Proof certificate spec §6** no longer describes a prior certificate as being
+  "set to" superseded, which contradicted immutability. Supersession is recorded
+  on the new record and read from the lineage.
+- **README.md** refreshed: system-of-evidence framing, the standing section, a
+  corrected repository tree, and a pinned citation.
+- **CONTRIBUTING.md** brought to v3.1; its open-question list now points at the
+  single maintained list instead of carrying a stale copy.
+- **BOUNDARY.md**: the protected implementations are described as trade secrets.
+- Regulatory mapping tables and the adapter spec name Gate 1 by function
+  ("Deterministic compliance verification") in place of an internal designation.
+
+### Removed
+- **`lean4/`** (the proof-assistant project and its property notes). The
+  structural rules this repository can check are the schemas and the
+  cross-property rules in `validation/validate.py`.
+- **The patent notice** in `BOUNDARY.md` and the matching README sentence.
+- **`setup.sh`**, the original scaffold script. It would have recreated placeholder
+  stubs over published files.
+- **`co-development/dominique-critique-response.md`** and
+  **`assets/four-layer-stack-diagram.svg`**, both unfilled placeholders. The
+  reviewer's contribution remains credited in `co-development/contributors.md`.
+- The stale "pending" conference entry in `papers/README.md`.
+
+### Note on history
+- The v1 specifications are retained unchanged as superseded history and still
+  mention the removed proof-assistant layer. The entries below describe the
+  repository as it stood at each release.
+
 ## [3.0.0] — June 2026
 
 FDA-Filing-Aligned Revision. Companion to NexTrial.ai's public comment on FDA

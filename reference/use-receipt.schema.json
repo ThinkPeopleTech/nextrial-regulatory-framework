@@ -1,0 +1,183 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/ThinkPeopleTech/nextrial-regulatory-framework/reference/use-receipt.schema.json",
+  "title": "Use Receipt",
+  "description": "The record written for one attempt to use a signed artifact, whatever the outcome. Normative schema for specs/standing-at-use-spec-v3.1.md section 6. Architecture-neutral: it references no model, weights, corpus, or product.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "receipt_id",
+    "receipt_version",
+    "receipt_type",
+    "standing",
+    "artifact",
+    "sign_off",
+    "basis",
+    "required_action",
+    "parent_record_id",
+    "recorded_time"
+  ],
+  "properties": {
+    "receipt_id": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Unique identifier of this receipt."
+    },
+    "receipt_version": {
+      "const": "3.1",
+      "description": "Version of the use-receipt specification this receipt follows."
+    },
+    "receipt_type": {
+      "enum": ["USE_SERVED", "USE_REFUSED"]
+    },
+    "standing": {
+      "enum": ["PRESERVED", "DEFEATED", "UNRESOLVED"],
+      "description": "Standing as derived for this attempt. Never read from storage."
+    },
+    "artifact": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["content_hash"],
+      "properties": {
+        "content_hash": {
+          "type": ["string", "null"],
+          "description": "Hash of the content requested, or null when the request did not carry one."
+        },
+        "hash_algorithm": {
+          "type": "string",
+          "description": "For example SHA-256."
+        }
+      }
+    },
+    "sign_off": {
+      "description": "The sign-off the derivation ran against, or null when none could be established.",
+      "oneOf": [
+        { "type": "null" },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["sign_off_id", "signed_content_hash"],
+          "properties": {
+            "sign_off_id": { "type": "string", "minLength": 1 },
+            "signed_content_hash": { "type": "string", "minLength": 1 },
+            "signer": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "name": { "type": "string" },
+                "role": {
+                  "type": "string",
+                  "description": "The role as recorded at sign-off. Recorded, not adjudicated: see the authority boundary in the specification, section 8."
+                }
+              }
+            },
+            "recorded_time": { "type": "string", "format": "date-time" }
+          }
+        }
+      ]
+    },
+    "basis": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["records_considered", "defeating_record", "unresolved_reason"],
+      "properties": {
+        "records_considered": {
+          "type": "array",
+          "items": { "type": "string" },
+          "description": "Identifiers of the lineage records the derivation read."
+        },
+        "sources_read": {
+          "type": "array",
+          "items": { "type": "string" },
+          "description": "The sources of change this deployment reads, so a reader need not guess what was considered. v3.1 specifies CONTENT_LINEAGE."
+        },
+        "defeating_record": {
+          "oneOf": [
+            { "type": "null" },
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["record_id"],
+              "properties": {
+                "record_id": { "type": "string", "minLength": 1 },
+                "content_hash": { "type": "string" },
+                "recorded_time": { "type": "string", "format": "date-time" }
+              }
+            }
+          ]
+        },
+        "unresolved_reason": {
+          "type": ["string", "null"]
+        }
+      }
+    },
+    "required_action": {
+      "type": ["string", "null"],
+      "description": "What must happen before the artifact can be served. Null when served."
+    },
+    "parent_record_id": {
+      "type": ["string", "null"],
+      "description": "The sign-off record this receipt is chained to, or null when none could be established."
+    },
+    "recorded_time": {
+      "type": "string",
+      "format": "date-time"
+    }
+  },
+  "allOf": [
+    {
+      "title": "Only PRESERVED is served",
+      "if": { "properties": { "standing": { "const": "PRESERVED" } }, "required": ["standing"] },
+      "then": {
+        "properties": {
+          "receipt_type": { "const": "USE_SERVED" },
+          "required_action": { "type": "null" },
+          "sign_off": { "type": "object" },
+          "parent_record_id": { "type": "string" },
+          "basis": {
+            "properties": {
+              "defeating_record": { "type": "null" },
+              "unresolved_reason": { "type": "null" }
+            }
+          }
+        }
+      },
+      "else": {
+        "properties": {
+          "receipt_type": { "const": "USE_REFUSED" },
+          "required_action": { "type": "string", "minLength": 1 }
+        }
+      }
+    },
+    {
+      "title": "DEFEATED names the defeating record",
+      "if": { "properties": { "standing": { "const": "DEFEATED" } }, "required": ["standing"] },
+      "then": {
+        "properties": {
+          "sign_off": { "type": "object" },
+          "parent_record_id": { "type": "string" },
+          "basis": {
+            "properties": {
+              "defeating_record": { "type": "object" },
+              "unresolved_reason": { "type": "null" }
+            }
+          }
+        }
+      }
+    },
+    {
+      "title": "UNRESOLVED states what could not be established",
+      "if": { "properties": { "standing": { "const": "UNRESOLVED" } }, "required": ["standing"] },
+      "then": {
+        "properties": {
+          "basis": {
+            "properties": {
+              "defeating_record": { "type": "null" },
+              "unresolved_reason": { "type": "string", "minLength": 1 }
+            }
+          }
+        }
+      }
+    }
+  ]
+}

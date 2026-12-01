@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """
-Architecture-neutral conformance checker for proof certificates (FDA artifact C).
+Architecture-neutral conformance checker for proof certificates (FDA artifact C)
+and, from v3.1, for use receipts (specs/standing-at-use-spec-v3.1.md).
 
 Validates a *claimed* proof certificate against:
 
@@ -13,12 +14,17 @@ architectural internal** — it reads only the certificate JSON and the publishe
 schema/taxonomy. That is the point: a third party can check a certificate without
 the system that produced it.
 
+A *claimed* use receipt is validated the same way, against
+reference/use-receipt.schema.json plus the cross-field rules below.
+
 Programmatic use:
-    from validate import check_certificate
+    from validate import check_certificate, check_use_receipt
     ok, reasons = check_certificate(cert_dict)
+    ok, reasons = check_use_receipt(receipt_dict)
 
 CLI:
     python validate.py path/to/certificate.json
+    python validate.py --receipt path/to/use-receipt.json
 """
 from __future__ import annotations
 
@@ -30,6 +36,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 SCHEMA_PATH = os.path.join(ROOT, "reference", "proof-certificate.schema.json")
 TAXONOMY_PATH = os.path.join(ROOT, "reference", "risk-taxonomy-v1.json")
+RECEIPT_SCHEMA_PATH = os.path.join(ROOT, "reference", "use-receipt.schema.json")
 
 SUBSTITUTION_PROHIBITED = {"CRITICAL", "HIGH"}
 MIN_ATTESTATION = {"CRITICAL": 2, "HIGH": 2, "MODERATE": 1, "LOW": 1}
@@ -41,6 +48,7 @@ CADENCE = {
 }
 
 _validator = None
+_receipt_validator = None
 
 
 def _get_validator():
@@ -117,16 +125,73 @@ def check_certificate(cert: dict) -> tuple[bool, list[str]]:
     return (len(reasons) == 0, reasons)
 
 
+def _get_receipt_validator():
+    global _receipt_validator
+    if _receipt_validator is None:
+        from jsonschema import Draft202012Validator
+
+        with open(RECEIPT_SCHEMA_PATH) as fh:
+            _receipt_validator = Draft202012Validator(json.load(fh))
+    return _receipt_validator
+
+
+def _receipt_cross_field_errors(receipt: dict) -> list[str]:
+    """Use-receipt rules beyond the schema's expressive reach."""
+    reasons: list[str] = []
+    sign_off = receipt.get("sign_off")
+    parent = receipt.get("parent_record_id")
+    basis = receipt.get("basis") if isinstance(receipt.get("basis"), dict) else {}
+
+    # Rule 1: a receipt is chained to the sign-off it was derived against.
+    if isinstance(sign_off, dict):
+        if parent != sign_off.get("sign_off_id"):
+            reasons.append(
+                "cross-field: parent_record_id does not name the sign-off the "
+                "receipt was derived against (broken chain)"
+            )
+    elif parent is not None:
+        reasons.append(
+            "cross-field: parent_record_id is set but no sign-off is recorded"
+        )
+
+    # Rule 2: the defeating record is one of the records the derivation read.
+    defeating = basis.get("defeating_record")
+    considered = basis.get("records_considered")
+    if isinstance(defeating, dict) and isinstance(considered, list):
+        if defeating.get("record_id") not in considered:
+            reasons.append(
+                "cross-field: defeating record is not among the records considered"
+            )
+
+    return reasons
+
+
+def check_use_receipt(receipt: dict) -> tuple[bool, list[str]]:
+    """Return (conforms, reasons) for a claimed use receipt."""
+    validator = _get_receipt_validator()
+    reasons = [
+        f"schema: {e.message}" for e in sorted(validator.iter_errors(receipt), key=str)
+    ]
+    if isinstance(receipt, dict):
+        reasons += _receipt_cross_field_errors(receipt)
+    return (len(reasons) == 0, reasons)
+
+
 def main(argv=None) -> int:
     import argparse
 
-    parser = argparse.ArgumentParser(description="Conformance-check a proof certificate.")
-    parser.add_argument("certificate", help="path to a certificate JSON file")
+    parser = argparse.ArgumentParser(
+        description="Conformance-check a proof certificate or a use receipt."
+    )
+    parser.add_argument("certificate", help="path to a certificate or receipt JSON file")
+    parser.add_argument(
+        "--receipt", action="store_true", help="treat the file as a use receipt"
+    )
     args = parser.parse_args(argv)
 
     with open(args.certificate) as fh:
         cert = json.load(fh)
-    ok, reasons = check_certificate(cert)
+    ok, reasons = check_use_receipt(cert) if args.receipt else check_certificate(cert)
     if ok:
         print(f"CONFORMS: {args.certificate}")
         return 0
